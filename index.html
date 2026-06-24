@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lie Intelligence - Web Prototype</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 16px; background: #f0f4f0; }
+        .dashboard { max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .photo { width: 100%; max-height: 300px; object-fit: cover; border-radius: 12px; }
+        .section { margin: 16px 0; padding: 12px; background: #f8f9f8; border-radius: 12px; }
+        button { background: #4CAF50; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; margin: 8px 0; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <h1 style="text-align: center; color: #2e7d32;">Lie Intelligence</h1>
+        
+        <input type="file" id="photoInput" accept="image/*" style="display: block; margin: 16px auto;">
+        <button onclick="analyzePhoto()">Analyze Lie</button>
+        
+        <div id="result" style="display: none;">
+            <img id="photoPreview" class="photo" alt="Your lie">
+            
+            <div class="section">
+                <h3>Ruling</h3>
+                <p id="ruling">You likely get free relief if the root interferes with stance or swing (Rule 16.1). Drop within one club-length of nearest point of complete relief.</p>
+            </div>
+            
+            <div class="section">
+                <h3>Swing Adjustments</h3>
+                <ul id="swing">
+                    <li>Widen stance for stability</li>
+                    <li>Choke down on club</li>
+                    <li>Short, controlled backswing</li>
+                    <li>Steep punch attack</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>Resistance & Effects</h3>
+                <p id="effects">10–25+ yards loss. Reduced spin. High resistance from roots/debris.</p>
+            </div>
+            
+            <div class="section">
+                <h3>Recommendations</h3>
+                <ul id="recs">
+                    <li>Club up 1–2</li>
+                    <li>Aim conservatively</li>
+                    <li>Consider relief to avoid risk</li>
+                </ul>
+            </div>
+            
+            <p style="font-size: 12px; color: #666; text-align: center;">Prototype for testing. Full app coming soon.</p>
+        </div>
+    </div>
+
+    <script>
+        function analyzePhoto() {
+            const input = document.getElementById('photoInput');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('photoPreview').src = e.target.result;
+                    document.getElementById('result').style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                alert('Please select a photo of your lie (rooty/pine straw example works well).');
+            }
+        }
+        
+        // Demo button for quick testing without photo
+        function demoAnalysis() {
+            document.getElementById('photoPreview').src = 'https://via.placeholder.com/600x300?text=Rooty+Lie+Example';
+            document.getElementById('result').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
